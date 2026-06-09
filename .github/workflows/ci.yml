@@ -1,0 +1,58 @@
+name: CI                                     # имя workflow, отображается в интерфейсе GitHub
+
+# Запускается при пуше в main и при каждом PR
+on:                                           # триггеры
+  push:                                       # при пуше
+    branches: [main]                          # только в ветку main
+  pull_request:                               # при создании/обновлении Pull Request
+
+jobs:                                         # список заданий
+  test:                                       # имя задания 
+    runs-on: ubuntu-latest                    # свежая Ubuntu в облаке GitHub
+
+    steps:                                    # шаги задания
+      - uses: actions/checkout@v4             # клонирует репозиторий
+
+      - uses: actions/setup-python@v5         # устанавливает Python
+        with:
+          python-version: "3.11"              # та же версия, что и на разработке
+          cache: pip                          # кеширует пакеты для скорости
+
+      - name: Install dependencies            # установка зависимостей
+        run: |                                # выполняет команды в терминале
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt     # все необходимые библиотеки
+
+      - name: Run tests                       # запуск тестов
+        # запускает тесты и показывает непокрытый код
+        run: pytest --cov=src --cov-report=term-missing -v
+
+  build-image:                                # задание сборки Docker-образа
+    needs: test                               # сначала должны пройти тесты
+    if: github.ref == 'refs/heads/main'       # выполняет только для main-ветки
+    runs-on: ubuntu-latest                    # среда выполнения
+
+    permissions:                              # права для токена
+      contents: read                          # читать код репозитория
+      packages: write                         # разрешает пушить образ в GitHub Container Registry
+
+    steps:                                    # шаги сборки
+      - uses: actions/checkout@v4             # клонирует репозиторий
+
+      - uses: docker/setup-buildx-action@v3   # настраивает Docker с кешированием
+
+      - uses: docker/login-action@v3          # авторизация в регистри
+        with:
+          registry: ghcr.io                   # целевой регистр – GitHub Container Registry
+          username: ${{ github.actor }}       # автор коммита
+          password: ${{ secrets.GITHUB_TOKEN }} # автоматический токен GitHub
+
+      - uses: docker/build-push-action@v5     # собирает и пушит образ
+        with:
+          context: .                          # контекст сборки – корень репозитория
+          push: true                          # действительно отправить образ в регистри
+          tags: |                             # список тегов
+            ghcr.io/${{ github.repository }}:latest              # последний стабильный образ
+            ghcr.io/${{ github.repository }}:${{ github.sha }}   # конкретная версия для отката
+          cache-from: type=gha                # читать кеш GitHub Actions
+          cache-to: type=gha,mode=max         # сохранять кеш для будущих сборок
