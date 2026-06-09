@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/User1/Desktop/project_using_mlflow/mlruns/979970966110603862/74f39db62c0d43f4879c23733e557f3e/artifacts
+end_time: 1781025841525
+entry_point_name: ''
+experiment_id: '979970966110603862'
+lifecycle_stage: active
+run_id: 74f39db62c0d43f4879c23733e557f3e
+run_name: logreg-tfidf
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1781025825081
+status: 3
+tags: []
+user_id: User1

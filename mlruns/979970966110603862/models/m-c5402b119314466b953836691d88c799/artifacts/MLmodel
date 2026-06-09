@@ -1,0 +1,22 @@
+artifact_path: file:///C:/Users/User1/Desktop/project_using_mlflow/mlruns/979970966110603862/models/m-c5402b119314466b953836691d88c799/artifacts
+flavors:
+  catboost:
+    catboost_version: 1.2.10
+    code: null
+    data: model.cb
+    model_type: CatBoostClassifier
+    save_format: cbm
+  python_function:
+    data: model.cb
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.catboost
+    python_version: 3.13.9
+mlflow_version: 3.13.0
+model_id: m-c5402b119314466b953836691d88c799
+model_size_bytes: 622242
+model_uuid: m-c5402b119314466b953836691d88c799
+prompts: null
+run_id: 89c11e335e0148f494e65409de3010d2
+utc_time_created: '2026-06-09 17:24:31.635776'

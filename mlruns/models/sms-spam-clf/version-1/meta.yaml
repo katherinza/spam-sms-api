@@ -1,0 +1,16 @@
+creation_timestamp: 1781026873208
+current_stage: Production
+deployment_job_state: null
+description: ''
+last_updated_timestamp: 1781026992086
+model_id: m-a2b6a2d3ac974d37a93155407c617303
+name: sms-spam-clf
+run_id: d136d002ed824dcaaa56433f4e1da990
+run_link: ''
+source: models:/m-a2b6a2d3ac974d37a93155407c617303
+status: READY
+status_message: null
+storage_location: file:///C:/Users/User1/Desktop/project_using_mlflow/mlruns/979970966110603862/models/m-a2b6a2d3ac974d37a93155407c617303/artifacts
+user_id: null
+version: 1
+workspace: default

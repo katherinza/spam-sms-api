@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/User1/Desktop/project_using_mlflow/mlruns/979970966110603862/d136d002ed824dcaaa56433f4e1da990/artifacts
+end_time: 1781025899726
+entry_point_name: ''
+experiment_id: '979970966110603862'
+lifecycle_stage: active
+run_id: d136d002ed824dcaaa56433f4e1da990
+run_name: catboost-text-meta
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1781025880079
+status: 3
+tags: []
+user_id: User1

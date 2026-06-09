@@ -1,0 +1,9 @@
+artifact_location: file:///C:/Users/User1/Desktop/project_using_mlflow/mlruns/979970966110603862
+creation_time: 1781025739005
+effective_trace_archival_retention: null
+experiment_id: '979970966110603862'
+last_update_time: 1781025739005
+lifecycle_stage: active
+name: sms-spam-clf
+trace_location: null
+workspace: default

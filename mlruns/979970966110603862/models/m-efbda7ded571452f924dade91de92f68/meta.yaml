@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/User1/Desktop/project_using_mlflow/mlruns/979970966110603862/models/m-efbda7ded571452f924dade91de92f68/artifacts
+creation_timestamp: 1781025825286
+experiment_id: '979970966110603862'
+last_updated_timestamp: 1781025841513
+model_id: m-efbda7ded571452f924dade91de92f68
+model_type: null
+name: model
+source_run_id: 74f39db62c0d43f4879c23733e557f3e
+status: 2
+status_message: null
