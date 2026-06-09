@@ -51,8 +51,12 @@ jobs:                                         # список заданий
         with:
           context: .                          # контекст сборки – корень репозитория
           push: true                          # действительно отправить образ в регистри
-          tags: |                             # список тегов
-            ghcr.io/${{ github.repository }}:latest              # последний стабильный образ
-            ghcr.io/${{ github.repository }}:${{ github.sha }}   # конкретная версия для отката
+
+          # Теги:
+          # - latest: всегда последняя стабильная версия
+          # - SHA коммита: неизменяемый тег для отката
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
           cache-from: type=gha                # читать кеш GitHub Actions
           cache-to: type=gha,mode=max         # сохранять кеш для будущих сборок
